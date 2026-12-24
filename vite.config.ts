@@ -38,11 +38,11 @@ export default defineConfig({
     chunkSizeWarningLimit: 750,
     rolldownOptions: {
       output: {
-        // Explicit vendor groups (rolldown `advancedChunks`). The goal is that the
+        // Explicit vendor groups (rolldown `codeSplitting`). The goal is that the
         // login/home route only downloads the React runtime + routing, and each
         // heavy library (Konva, jsPDF, Lexical, html2canvas) is fetched only by the
         // route that actually uses it.
-        advancedChunks: {
+        codeSplitting: {
           groups: [
             { name: 'react-vendor', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 100 },
             { name: 'routing-store', test: /node_modules\/(react-router|react-router-dom|zustand|use-sync-external-store)\//, priority: 90 },
